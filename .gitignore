@@ -1,0 +1,7 @@
+*.joblib
+*.pkl
+invoice_classifier_fast.pkl
+__pycache__/
+*.pyc
+.env
+desktop.ini
