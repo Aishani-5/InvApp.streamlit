@@ -42,9 +42,10 @@ pip install -r requirements.txt
 python train_model.py
 ```
 4.Run the app
-``bash
+```bash
 streamlit run streamlit_app1.py
 ```
+````markdown
 ##Project Structure
 ```
 InvApp.streamlit/
