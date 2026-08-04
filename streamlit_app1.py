@@ -22,7 +22,7 @@ st.set_page_config(
 st.title("InvoiceIQ")
 st.caption("PDF summarization and document classification using TF-IDF & Machine Learning.")
 
-MODEL_PATH = r"C:\Users\User1\invoice_classifier_fast.pkl"
+MODEL_PATH = "invoice_classifier_fast.pkl"
 @st.cache_resource
 def load_model():
     if not os.path.exists(MODEL_PATH):
@@ -35,18 +35,6 @@ def load_model():
 # loads once globally, reused across all users and sessions.
 # Acts as a singleton — no copy is made, saving memory.
 # ══════════════════════════════════════════════════════════════════════════════
-@st.cache_resource
-def load_model():
-    if not os.path.exists(MODEL_PATH):
-        st.error(
-            f"Model file '{MODEL_PATH}' not found. "
-            "Place it in the same folder as this script."
-        )
-        st.stop()
-    return joblib.load(MODEL_PATH)
-
-model = load_model()
-
 # Lightweight confirmation — st.caption instead of st.success
 # so it doesn't clutter the top of the app
 st.caption(":material/check_circle: ML model loaded successfully.")
