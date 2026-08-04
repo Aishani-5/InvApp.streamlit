@@ -50,6 +50,7 @@ streamlit run streamlit_app1.py
 ```
 InvApp.streamlit/
 ├── streamlit_app1.py      # Main Streamlit app - UI + Prediction
+├── invoice_classifier_fast.pkl # ML Model
 ├── train_model.py         # Script to train and save the model
 ├── document_model.joblib  # Trained ML model
 ├── Invoice3ML.ipynb       # Notebook for data analysis + training
