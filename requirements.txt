@@ -1,0 +1,6 @@
+streamlit
+pdfplumber
+pandas
+Pillow
+opencv-python
+pytesseract
