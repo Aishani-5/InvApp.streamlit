@@ -2,5 +2,9 @@ streamlit
 pdfplumber
 pandas
 Pillow
+matplotlib
+scikit-learm
+oblib
 opencv-python
 pytesseract
+numpy
