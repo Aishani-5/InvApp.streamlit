@@ -1,10 +1,7 @@
 streamlit
 pdfplumber
 pandas
-Pillow
+scikit-learn
+joblib
 matplotlib
-scikit-learm
-oblib
-opencv-python
-pytesseract
 numpy
