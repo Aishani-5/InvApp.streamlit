@@ -20,84 +20,647 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed"
 )
+# ══════════════════════════════════════════════════════════════════════════════
+# INVOICEIQ — RESPONSIVE LIGHT / DARK MODE CSS
+# ══════════════════════════════════════════════════════════════════════════════
 
-# Custom CSS
 st.markdown("""
 <style>
 
-    /* Main application background */
-    .stApp {
-        background:
-            radial-gradient(circle at 10% 20%, rgba(120, 180, 255, 0.25), transparent 30%),
-            radial-gradient(circle at 90% 10%, rgba(200, 120, 255, 0.20), transparent 30%),
-            radial-gradient(circle at 80% 80%, rgba(80, 220, 180, 0.18), transparent 30%),
-            linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #f5f3ff 100%);
-        min-height: 100vh;
-    }
+/* ==========================================================================
+   THEME VARIABLES
+   ========================================================================== */
 
-    /* Make the main content slightly transparent */
+:root {
+    /* Light mode */
+    --iq-bg-primary: #f8fafc;
+    --iq-bg-secondary: #eef2ff;
+    --iq-bg-tertiary: #f5f3ff;
+
+    --iq-text-primary: #172033;
+    --iq-text-secondary: #475569;
+    --iq-text-muted: #64748b;
+
+    --iq-card-bg: rgba(255, 255, 255, 0.82);
+    --iq-card-bg-solid: #ffffff;
+    --iq-card-border: rgba(148, 163, 184, 0.30);
+
+    --iq-input-bg: rgba(255, 255, 255, 0.90);
+    --iq-input-border: rgba(100, 116, 139, 0.30);
+
+    --iq-accent: #4f46e5;
+    --iq-accent-hover: #4338ca;
+
+    --iq-shadow: rgba(15, 23, 42, 0.10);
+    --iq-shadow-strong: rgba(15, 23, 42, 0.16);
+}
+
+
+/* ==================================
+   DARK MODE
+   ================================================== */
+
+[data-theme="dark"] {
+    --iq-bg-primary: #080d19;
+    --iq-bg-secondary: #0f172a;
+    --iq-bg-tertiary: #17112b;
+
+    --iq-text-primary: #f8fafc;
+    --iq-text-secondary: #cbd5e1;
+    --iq-text-muted: #94a3b8;
+
+    --iq-card-bg: rgba(30, 41, 59, 0.78);
+    --iq-card-bg-solid: #1e293b;
+    --iq-card-border: rgba(148, 163, 184, 0.20);
+
+    --iq-input-bg: rgba(15, 23, 42, 0.75);
+    --iq-input-border: rgba(148, 163, 184, 0.25);
+
+    --iq-accent: #818cf8;
+    --iq-accent-hover: #a5b4fc;
+
+    --iq-shadow: rgba(0, 0, 0, 0.30);
+    --iq-shadow-strong: rgba(0, 0, 0, 0.45);
+}
+
+
+/* ========================================
+   MAIN STREAMLIT APPLICATION
+   ============================== */
+
+.stApp {
+    background:
+        radial-gradient(
+            circle at 8% 15%,
+            rgba(96, 165, 250, 0.20),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 92% 8%,
+            rgba(168, 85, 247, 0.17),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 85% 82%,
+            rgba(45, 212, 191, 0.13),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            var(--iq-bg-primary) 0%,
+            var(--iq-bg-secondary) 52%,
+            var(--iq-bg-tertiary) 100%
+        );
+
+    min-height: 100vh;
+}
+
+
+/* ================================
+   MAIN CONTENT CONTAINER
+   ===================================== */
+
+.block-container {
+    max-width: 1400px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+
+/* ==========================================================================
+   GLOBAL TEXT
+   ========================================================================== */
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp h5,
+.stApp h6 {
+    color: var(--iq-text-primary) !important;
+}
+
+.stApp p {
+    color: var(--iq-text-secondary);
+}
+
+.stApp label {
+    color: var(--iq-text-primary) !important;
+}
+
+
+/* ==============================
+   INVOICEIQ TITLE
+   ===================================== */
+
+.stApp h1 {
+    font-weight: 750 !important;
+    letter-spacing: -0.5px;
+}
+
+
+/* ==============================
+   CAPTIONS
+   ======================================= */
+
+[data-testid="stCaptionContainer"] {
+    color: var(--iq-text-muted) !important;
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: var(--iq-text-muted) !important;
+}
+
+
+/* ===============================
+   GLASS CONTAINERS
+   ================================================= */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--iq-card-bg) !important;
+    border: 1px solid var(--iq-card-border) !important;
+    border-radius: 18px !important;
+
+    box-shadow:
+        0 8px 30px var(--iq-shadow) !important;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+
+/* ==========================================================================
+   CUSTOM GLASS CARD
+   ========================================================================== */
+
+.glass-card {
+    background: var(--iq-card-bg) !important;
+
+    border: 1px solid var(--iq-card-border);
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 8px 32px var(--iq-shadow);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    color: var(--iq-text-primary) !important;
+}
+
+.glass-card h1,
+.glass-card h2,
+.glass-card h3,
+.glass-card h4 {
+    color: var(--iq-text-primary) !important;
+}
+
+.glass-card p {
+    color: var(--iq-text-secondary) !important;
+}
+
+
+/* ==========================================================================
+   TABS
+   ========================================================================== */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 6px;
+    background: transparent;
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: var(--iq-text-secondary) !important;
+    font-weight: 600;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 18px;
+}
+
+.stTabs [data-baseweb="tab"] p {
+    color: inherit !important;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--iq-accent) !important;
+}
+
+.stTabs [aria-selected="true"] p {
+    color: var(--iq-accent) !important;
+}
+
+
+/* ==========================================================================
+   FILE UPLOADER
+   ========================================================================== */
+
+[data-testid="stFileUploader"] {
+    background: var(--iq-card-bg);
+    border-radius: 16px;
+    padding: 4px;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+    background: var(--iq-input-bg) !important;
+
+    border: 1px dashed var(--iq-input-border) !important;
+
+    border-radius: 14px !important;
+
+    min-height: 150px;
+}
+
+[data-testid="stFileUploaderDropzone"] * {
+    color: var(--iq-text-secondary) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] button {
+    color: var(--iq-text-primary) !important;
+    border-color: var(--iq-input-border) !important;
+    background: var(--iq-card-bg-solid) !important;
+}
+
+
+/* ==========================================================================
+   TEXT INPUTS / SELECTS / TEXT AREAS
+   ========================================================================== */
+
+[data-baseweb="input"],
+[data-baseweb="textarea"],
+[data-baseweb="select"] {
+    background-color: var(--iq-input-bg) !important;
+    color: var(--iq-text-primary) !important;
+}
+
+[data-baseweb="input"] input,
+[data-baseweb="textarea"] textarea {
+    color: var(--iq-text-primary) !important;
+    background: transparent !important;
+}
+
+[data-baseweb="input"] input::placeholder,
+[data-baseweb="textarea"] textarea::placeholder {
+    color: var(--iq-text-muted) !important;
+}
+
+
+/* ==========================================================================
+   SLIDERS
+   ========================================================================== */
+
+[data-testid="stSlider"] {
+    color: var(--iq-text-primary);
+}
+
+[data-testid="stSlider"] label {
+    color: var(--iq-text-primary) !important;
+}
+
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.stButton > button,
+.stFormSubmitButton > button,
+.stDownloadButton > button {
+    border-radius: 10px !important;
+
+    font-weight: 600 !important;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+
+    min-height: 42px;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover,
+.stDownloadButton > button:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 15px var(--iq-shadow);
+}
+
+
+/* ==========================================================================
+   PRIMARY BUTTONS
+   ========================================================================== */
+
+button[kind="primary"] {
+    background:
+        linear-gradient(
+            135deg,
+            var(--iq-accent),
+            var(--iq-accent-hover)
+        ) !important;
+
+    color: #ffffff !important;
+
+    border: none !important;
+
+    box-shadow:
+        0 5px 15px rgba(79, 70, 229, 0.25);
+}
+
+button[kind="primary"]:hover {
+    color: #ffffff !important;
+}
+
+
+/* ==========================================================================
+   METRICS
+   ========================================================================== */
+
+[data-testid="stMetric"] {
+    background: var(--iq-card-bg);
+
+    border: 1px solid var(--iq-card-border);
+
+    border-radius: 15px;
+
+    padding: 16px;
+
+    box-shadow:
+        0 5px 20px var(--iq-shadow);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--iq-text-secondary) !important;
+}
+
+[data-testid="stMetricLabel"] p {
+    color: var(--iq-text-secondary) !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--iq-text-primary) !important;
+}
+
+[data-testid="stMetricDelta"] {
+    color: var(--iq-text-secondary) !important;
+}
+
+
+/* ==========================================================================
+   EXPANDERS
+   ========================================================================== */
+
+[data-testid="stExpander"] {
+    background: var(--iq-card-bg) !important;
+
+    border: 1px solid var(--iq-card-border) !important;
+
+    border-radius: 14px !important;
+
+    overflow: hidden;
+}
+
+[data-testid="stExpander"] summary {
+    color: var(--iq-text-primary) !important;
+}
+
+[data-testid="stExpander"] summary p {
+    color: var(--iq-text-primary) !important;
+}
+
+
+/* ==========================================================================
+   INFO / SUCCESS / WARNING / ERROR
+   ========================================================================== */
+
+[data-testid="stAlert"] {
+    border-radius: 12px !important;
+}
+
+
+/* ==========================================================================
+   TABLES
+   ========================================================================== */
+
+[data-testid="stTable"] {
+    background: var(--iq-card-bg) !important;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+[data-testid="stDataFrame"] {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+
+/* ==========================================================================
+   PROGRESS / STATUS
+   ========================================================================== */
+
+[data-testid="stStatusWidget"] {
+    background: var(--iq-card-bg) !important;
+
+    border: 1px solid var(--iq-card-border);
+
+    border-radius: 14px;
+}
+
+
+/* ==========================================================================
+   SIDEBAR
+   ========================================================================== */
+
+[data-testid="stSidebar"] {
+    background:
+        linear-gradient(
+            180deg,
+            var(--iq-bg-primary),
+            var(--iq-bg-secondary)
+        ) !important;
+
+    border-right: 1px solid var(--iq-card-border);
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] h4 {
+    color: var(--iq-text-primary) !important;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: var(--iq-text-secondary) !important;
+}
+
+
+/* ==========================================================================
+   CHECKBOX / RADIO
+   ========================================================================== */
+
+[data-testid="stCheckbox"] label,
+[data-testid="stRadio"] label {
+    color: var(--iq-text-primary) !important;
+}
+
+
+/* ==========================================================================
+   BADGES
+   ========================================================================== */
+
+[data-testid="stBadge"] {
+    font-weight: 700;
+}
+
+
+/* ==========================================================================
+   ICON VISIBILITY
+   ========================================================================== */
+
+/*
+   Prevent Material icons from becoming invisible when the application
+   switches between Light and Dark mode.
+*/
+
+.material-icons,
+.material-symbols-rounded,
+[class*="material-symbols"],
+[class*="material-icons"] {
+    opacity: 1 !important;
+}
+
+
+/* ==========================================================================
+   DOWNLOAD BUTTON ICONS
+   ========================================================================== */
+
+.stDownloadButton svg,
+.stButton svg,
+.stFormSubmitButton svg {
+    opacity: 1 !important;
+}
+
+
+/* ==========================================================================
+   LINKS
+   ========================================================================== */
+
+.stApp a {
+    color: var(--iq-accent) !important;
+}
+
+.stApp a:hover {
+    color: var(--iq-accent-hover) !important;
+}
+
+
+/* ==========================================================================
+   SCROLLBAR
+   ========================================================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.35);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.55);
+}
+
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
     .block-container {
-        padding-top: 2rem;
-        padding-bottom: 3rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-top: 1rem;
+        padding-bottom: 2rem;
     }
 
-    /* Glassmorphism card */
+    .stApp h1 {
+        font-size: 30px !important;
+    }
+
+    .stApp h2 {
+        font-size: 24px !important;
+    }
+
+    .stApp h3 {
+        font-size: 20px !important;
+    }
+
     .glass-card {
-        background: rgba(255, 255, 255, 0.55);
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        border: 1px solid rgba(255, 255, 255, 0.5);
-        border-radius: 20px;
-        padding: 25px;
-        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.10);
+        padding: 18px;
+        border-radius: 15px;
     }
 
-    /* Title */
-    .app-title {
-        font-size: 42px;
-        font-weight: 700;
-        color: #1e293b;
-        text-align: center;
-        margin-bottom: 10px;
+    [data-testid="stFileUploaderDropzone"] {
+        min-height: 125px;
     }
 
-    .app-subtitle {
-        text-align: center;
-        color: #64748b;
-        font-size: 18px;
-        margin-bottom: 30px;
+    .stTabs [data-baseweb="tab"] {
+        padding: 8px 10px;
+        font-size: 14px;
     }
+}
+
+
+/* ==========================================================================
+   VERY SMALL SCREENS
+   ========================================================================== */
+
+@media (max-width: 480px) {
+
+    .block-container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    .stApp h1 {
+        font-size: 26px !important;
+    }
+
+    .stApp h2 {
+        font-size: 21px !important;
+    }
+
+    .stApp h3 {
+        font-size: 18px !important;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 12px;
+    }
+
+    .stTabs [data-baseweb="tab"] {
+        padding: 7px 8px;
+        font-size: 13px;
+    }
+}
 
 </style>
 """, unsafe_allow_html=True)
 
-
-# Your application
-st.markdown(
-    '<div class="app-title">✨ My Web Application</div>',
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    '<div class="app-subtitle">A beautiful Streamlit interface</div>',
-    unsafe_allow_html=True
-)
-
-# Example card
-st.markdown("""
-<div class="glass-card">
-    <h2>Welcome 👋</h2>
-    <p>
-        This is a glassmorphism-style container sitting on top
-        of a soft gradient background.
-    </p>
-</div>
-""", unsafe_allow_html=True)
-
-
 # ══════════════════════════════════════════════════════════════════════════════
-
-
 st.title("InvoiceIQ")
 st.caption("PDF summarization and document classification using TF-IDF & Machine Learning.")
 
@@ -108,6 +671,7 @@ def load_model():
         st.error(f"Model file '{MODEL_PATH}' not found.")
         st.stop()
     return joblib.load(MODEL_PATH)
+ model=load_model()  
 # ══════════════════════════════════════════════════════════════════════════════
 # LOAD ML MODEL
 # st.cache_resource is the correct decorator for ML models —
@@ -176,9 +740,6 @@ def get_text(file_path, dpi=300):
     Returns (text, ocr_used) so the UI can show which method was used.
     """
     text = extract_text_from_pdf(file_path)
-    if len(text.strip()) < 20:
-        text = ocr_text_from_pdf(file_path, dpi=dpi)
-        return text, True
     return text, False
 
 
