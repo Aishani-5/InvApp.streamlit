@@ -12,12 +12,91 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 # PAGE CONFIGURATION
 # Must be the very first Streamlit call.
 # ══════════════════════════════════════════════════════════════════════════════
+# CSS 
+# ══════════════════════════════════════════════════════════════════════════════
 st.set_page_config(
     page_title="InvoiceIQ",
     page_icon=":material/description:",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
+
+# Custom CSS
+st.markdown("""
+<style>
+
+    /* Main application background */
+    .stApp {
+        background:
+            radial-gradient(circle at 10% 20%, rgba(120, 180, 255, 0.25), transparent 30%),
+            radial-gradient(circle at 90% 10%, rgba(200, 120, 255, 0.20), transparent 30%),
+            radial-gradient(circle at 80% 80%, rgba(80, 220, 180, 0.18), transparent 30%),
+            linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #f5f3ff 100%);
+        min-height: 100vh;
+    }
+
+    /* Make the main content slightly transparent */
+    .block-container {
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+    }
+
+    /* Glassmorphism card */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.10);
+    }
+
+    /* Title */
+    .app-title {
+        font-size: 42px;
+        font-weight: 700;
+        color: #1e293b;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .app-subtitle {
+        text-align: center;
+        color: #64748b;
+        font-size: 18px;
+        margin-bottom: 30px;
+    }
+
+</style>
+""", unsafe_allow_html=True)
+
+
+# Your application
+st.markdown(
+    '<div class="app-title">✨ My Web Application</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    '<div class="app-subtitle">A beautiful Streamlit interface</div>',
+    unsafe_allow_html=True
+)
+
+# Example card
+st.markdown("""
+<div class="glass-card">
+    <h2>Welcome 👋</h2>
+    <p>
+        This is a glassmorphism-style container sitting on top
+        of a soft gradient background.
+    </p>
+</div>
+""", unsafe_allow_html=True)
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+
 
 st.title("InvoiceIQ")
 st.caption("PDF summarization and document classification using TF-IDF & Machine Learning.")
