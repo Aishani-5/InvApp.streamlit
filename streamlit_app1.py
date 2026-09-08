@@ -671,7 +671,6 @@ def load_model():
         st.error(f"Model file '{MODEL_PATH}' not found.")
         st.stop()
     return joblib.load(MODEL_PATH)
- model=load_model()  
 # ══════════════════════════════════════════════════════════════════════════════
 # LOAD ML MODEL
 # st.cache_resource is the correct decorator for ML models —
