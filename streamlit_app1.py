@@ -20,6 +20,11 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed"
 )
+@st.cache_resource
+def load_model():
+    return joblib.load("invoice_classifier_fast.pkl")
+
+model = load_model()
 # ══════════════════════════════════════════════════════════════════════════════
 # INVOICEIQ — RESPONSIVE LIGHT / DARK MODE CSS
 # ══════════════════════════════════════════════════════════════════════════════
