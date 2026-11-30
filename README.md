@@ -5,6 +5,8 @@ InvoiceIQ is a machine learning web app built with Streamlit that automatically 
 Upload an invoice PDF and the model predicts the document type/category. 
 This helps businesses automate document sorting and data entry.
 
+Note: This is a working prototype.Summarization works well, classification is still being improved.
+
 ## Key Features
 - **Upload & Predict**: Upload invoice files and get instant classification results
 - **ML Powered**: Uses a scikit-learn model trained on invoice data
